@@ -34,7 +34,7 @@ export class TasksService {
 
   constructor() {
     const tasks = localStorage.getItem('tasks');
-
+    
     if (tasks) {
       this.tasks.set(JSON.parse(tasks));
     }
