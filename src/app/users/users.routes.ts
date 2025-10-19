@@ -1,18 +1,23 @@
 import { Routes } from "@angular/router";
-import { NewTaskComponent } from "../tasks/new-task/new-task.component";
-import { TasksComponent } from "../tasks/tasks.component";
+import { canLeaveEditPage, NewTaskComponent } from "../tasks/new-task/new-task.component";
+import { resolveUserTasks, TasksComponent } from "../tasks/tasks.component";
 
 export const routes :Routes = [
-            {
-                path:'',
-                redirectTo: 'tasks',
-                pathMatch: 'prefix' // 'full' checks entire parent path with this path
-            },
-            {
-                path: 'tasks', //<your-domain>/users/<id>/tasks
-                component: TasksComponent
-            },{
-                path: 'tasks/new',
-                component: NewTaskComponent
-            }
-        ]
+       {
+    path: '',
+    redirectTo: 'tasks',
+    pathMatch: 'full',
+  },
+  {
+    path: 'tasks', // <your-domain>/users/<uid>/tasks
+    component: TasksComponent,
+    runGuardsAndResolvers: 'always', // resolvers functions always reexecuted whenever anything happens to that route
+    resolve: {
+      userTasks: resolveUserTasks,
+    },
+  },
+  {
+    path: 'tasks/new',
+    component: NewTaskComponent,
+    canDeactivate: [canLeaveEditPage]  // guard
+  },];
